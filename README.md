@@ -34,6 +34,8 @@ lab12_deliverables/
 │   ├── course_periodic.patch                                        面向 OpenHarmony 基线的增量补丁（保留 course_baseline）
 │   └── linkage-proof.txt                                            OHOS_Image.map 与符号表链接证明
 ├── scripts/
+│   ├── build.sh                                                     容器内独立构建脚本（补丁检查、洁净编译、同步 fs-storage.img 与 SHA256SUMS）
+│   ├── run-qemu.sh                                                  独立 RISC-V32 QEMU virt 启动脚本（128 MiB、-snapshot、支持 --stdio）
 │   ├── run_lab12_tests.py                                           QEMU 自动化测试驱动（隔离实例 + 协议校验 + CSV 导出）
 │   ├── analyze_lab12.py                                             宿主机零信任独立统计重算、交叉校验与制图脚本
 │   └── tests/
@@ -59,19 +61,28 @@ lab12_deliverables/
 
 ### 3.1 内核构建（Ubuntu 22.04 Docker 容器）
 
-在标准 Ubuntu 22.04 Docker 构建容器（若默认 Docker Hub 网络受限，可使用 ECR Public 等公共镜像源）中基于 139 个固定 manifest 仓库与 10 项课程基线补丁集成 `src/course_periodic.patch`：
+在标准 Ubuntu 22.04 Docker 构建容器（若默认 Docker Hub 网络受限，可使用 ECR Public 等公共镜像源）中基于 139 个固定 manifest 仓库与 10 项课程基线补丁集成 `src/course_periodic.patch`，可直接调用独立构建脚本 `scripts/build.sh`（支持 `--clean` 执行 `ninja -t clean`、`--apply-patch` 幂等打补丁、`--ohos-root` 与 `--dist-dir` 自定义路径）：
 
 ```bash
-# 1. 在 OpenHarmony 源码根目录应用 Lab 12 增量补丁（不修改原有 course_baseline）
+# 方式 A：使用独立构建脚本一键打补丁、洁净编译并生成 SHA256SUMS（推荐）
+./scripts/build.sh --apply-patch default --clean --dist-dir ./dist
+
+# 方式 B：手动逐步执行等价构建流程
+source /opt/kernelbuild_riscv64_device_qemu/build-tools/build-env.sh
 git -C vendor/ohemu apply /path/to/lab12_deliverables/src/course_periodic.patch
+hb set -p qemu_riscv_mini_system_demo@ohemu
+hb build
+cp vendor/ohemu/qemu_riscv32_mini_system_demo/fs-storage.img \
+   out/riscv32_virt/qemu_riscv_mini_system_demo/fs-storage.img
+file out/riscv32_virt/qemu_riscv_mini_system_demo/OHOS_Image
+sha256sum out/riscv32_virt/qemu_riscv_mini_system_demo/OHOS_Image
+```
 
-# 2. 洁净编译 RISC-V32 QEMU 迷你系统镜像
-hb set -p qemu_riscv32_mini_system_demo
-hb build -f
+手动交互启动 RISC-V32 QEMU（与课程 `-M virt -m 128M -snapshot` 启动参数一致）：
 
-# 3. 核验产物格式与 SHA-256（产物路径位于 out/riscv32_virt/qemu_riscv32_mini_system_demo/OHOS_Image）
-file out/riscv32_virt/qemu_riscv32_mini_system_demo/OHOS_Image
-sha256sum out/riscv32_virt/qemu_riscv32_mini_system_demo/OHOS_Image
+```bash
+# 默认交互模式（-serial mon:stdio）；追加 --stdio 可用于非交互自动化管道
+./scripts/run-qemu.sh --dist-dir ./dist
 ```
 
 已验证的洁净构建产物证据：
