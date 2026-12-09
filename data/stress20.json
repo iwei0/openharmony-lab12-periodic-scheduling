@@ -1,0 +1,113 @@
+{
+  "name": "stress:stress20",
+  "pass": true,
+  "elapsed_s": 8.35,
+  "failures": [],
+  "warnings": [],
+  "rounds": 20,
+  "leaked": 0,
+  "round_failures": [],
+  "leftover_tasks": [],
+  "rounds_observed": [
+    {
+      "round": 1,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 2,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 3,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 4,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 5,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 6,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 7,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 8,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 9,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 10,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 11,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 12,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 13,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 14,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 15,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 16,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 17,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 18,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 19,
+      "status": "PASS",
+      "active_after": 0
+    },
+    {
+      "round": 20,
+      "status": "PASS",
+      "active_after": 0
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+  "ok": true,
+  "generated_by": "analyze_lab12.py",
+  "protocol_version": "1.0",
+  "tick_ms": 10.0,
+  "percentile_method": "linear interpolation, pos = 1 + (n - 1) * p",
+  "combinations": {
+    "abs_heavy": {
+      "run_id": "abs_heavy",
+      "mode": "abs",
+      "load": "heavy",
+      "base_tick": 3,
+      "total_rows": 960,
+      "tasks": {
+        "1": {
+          "task_id": 1,
+          "period_ticks": 5,
+          "period_ms": 50,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 0,
+          "drift_abs_max": 0,
+          "drift_mean": 0.0,
+          "drift_rate_per_release": 0.0,
+          "drift_rate_ms_per_s": 0.0,
+          "drift_span_ticks": 1600,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 0,
+          "late_mean": 0.0,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 0,
+          "late_mean_ms": 0.0,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 0.0,
+          "exec_mean": 1.834375,
+          "exec_max": 2,
+          "exec_p95": 2.0,
+          "utilization": 0.366875
+        },
+        "2": {
+          "task_id": 2,
+          "period_ticks": 10,
+          "period_ms": 100,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 2,
+          "drift_final": 0,
+          "drift_abs_max": 2,
+          "drift_mean": 0.009375,
+          "drift_rate_per_release": -0.00017450121583218587,
+          "drift_rate_ms_per_s": -0.0017450121583218587,
+          "drift_span_ticks": 3200,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 2,
+          "late_mean": 0.009375,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 2,
+          "late_mean_ms": 0.09375,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 20.0,
+          "exec_mean": 2.7375,
+          "exec_max": 4,
+          "exec_p95": 4.0,
+          "utilization": 0.27375
+        },
+        "3": {
+          "task_id": 3,
+          "period_ticks": 20,
+          "period_ms": 200,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 3,
+          "drift_final": 0,
+          "drift_abs_max": 4,
+          "drift_mean": 0.50625,
+          "drift_rate_per_release": -0.007022529516889814,
+          "drift_rate_ms_per_s": -0.03511264758444907,
+          "drift_span_ticks": 6400,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 4,
+          "late_mean": 0.50625,
+          "late_p50": 0.0,
+          "late_p95": 4.0,
+          "late_p99": 4.0,
+          "late_span": 4,
+          "late_mean_ms": 5.0625,
+          "late_p95_ms": 40.0,
+          "late_max_ms": 40.0,
+          "exec_mean": 2.946875,
+          "exec_max": 8,
+          "exec_p95": 7.0,
+          "utilization": 0.14734375
+        }
+      },
+      "aggregate": {
+        "utilization_sum": 0.78796875,
+        "total_overruns": 0,
+        "worst_p95_late_ticks": 4.0,
+        "worst_max_late_ticks": 4
+      },
+      "calibration": {
+        "ok": true,
+        "utilization_sum": 0.78796875,
+        "issues": []
+      },
+      "cross_check": {
+        "available": true,
+        "ok": true,
+        "mismatches": []
+      }
+    },
+    "abs_light": {
+      "run_id": "abs_light",
+      "mode": "abs",
+      "load": "light",
+      "base_tick": 4,
+      "total_rows": 960,
+      "tasks": {
+        "1": {
+          "task_id": 1,
+          "period_ticks": 5,
+          "period_ms": 50,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 0,
+          "drift_abs_max": 1,
+          "drift_mean": 0.0125,
+          "drift_rate_per_release": -3.845252395042922e-05,
+          "drift_rate_ms_per_s": -0.0007690504790085844,
+          "drift_span_ticks": 1600,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.0125,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.8100000000000023,
+          "late_span": 1,
+          "late_mean_ms": 0.125,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.109375,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.021875
+        },
+        "2": {
+          "task_id": 2,
+          "period_ticks": 10,
+          "period_ms": 100,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 0,
+          "drift_abs_max": 1,
+          "drift_mean": 0.021875,
+          "drift_rate_per_release": -8.734216154454633e-05,
+          "drift_rate_ms_per_s": -0.0008734216154454632,
+          "drift_span_ticks": 3200,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.021875,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 1.0,
+          "late_span": 1,
+          "late_mean_ms": 0.21875,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.13125,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.013125000000000001
+        },
+        "3": {
+          "task_id": 3,
+          "period_ticks": 20,
+          "period_ms": 200,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 0,
+          "drift_abs_max": 1,
+          "drift_mean": 0.0125,
+          "drift_rate_per_release": -0.00012963993789001847,
+          "drift_rate_ms_per_s": -0.0006481996894500924,
+          "drift_span_ticks": 6400,
+          "drift_final_ms": 0.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.0125,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.8100000000000023,
+          "late_span": 1,
+          "late_mean_ms": 0.125,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.13125,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.006562500000000001
+        }
+      },
+      "aggregate": {
+        "utilization_sum": 0.0415625,
+        "total_overruns": 0,
+        "worst_p95_late_ticks": 0.0,
+        "worst_max_late_ticks": 1
+      },
+      "calibration": {
+        "ok": true,
+        "utilization_sum": 0.0415625,
+        "issues": []
+      },
+      "cross_check": {
+        "available": true,
+        "ok": true,
+        "mismatches": []
+      }
+    },
+    "rel_heavy": {
+      "run_id": "rel_heavy",
+      "mode": "rel",
+      "load": "heavy",
+      "base_tick": 3,
+      "total_rows": 960,
+      "tasks": {
+        "1": {
+          "task_id": 1,
+          "period_ticks": 5,
+          "period_ms": 50,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 584,
+          "drift_abs_max": 584,
+          "drift_mean": 291.725,
+          "drift_rate_per_release": 1.829736984736179,
+          "drift_rate_ms_per_s": 36.59473969472358,
+          "drift_span_ticks": 1600,
+          "drift_final_ms": 5840.0,
+          "late_min": 0,
+          "late_max": 0,
+          "late_mean": 0.0,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 0,
+          "late_mean_ms": 0.0,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 0.0,
+          "exec_mean": 1.83125,
+          "exec_max": 2,
+          "exec_p95": 2.0,
+          "utilization": 0.36625
+        },
+        "2": {
+          "task_id": 2,
+          "period_ticks": 10,
+          "period_ms": 100,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 873,
+          "drift_abs_max": 873,
+          "drift_mean": 506.446875,
+          "drift_rate_per_release": 2.757120858113849,
+          "drift_rate_ms_per_s": 27.57120858113849,
+          "drift_span_ticks": 3200,
+          "drift_final_ms": 8730.0,
+          "late_min": 0,
+          "late_max": 2,
+          "late_mean": 0.015625,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 2,
+          "late_mean_ms": 0.15625,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 20.0,
+          "exec_mean": 2.71875,
+          "exec_max": 4,
+          "exec_p95": 4.0,
+          "utilization": 0.271875
+        },
+        "3": {
+          "task_id": 3,
+          "period_ticks": 20,
+          "period_ms": 200,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 1,
+          "drift_final": 851,
+          "drift_abs_max": 851,
+          "drift_mean": 480.628125,
+          "drift_rate_per_release": 2.7377858304280314,
+          "drift_rate_ms_per_s": 13.688929152140156,
+          "drift_span_ticks": 6400,
+          "drift_final_ms": 8510.0,
+          "late_min": 0,
+          "late_max": 2,
+          "late_mean": 0.1125,
+          "late_p50": 0.0,
+          "late_p95": 1.0,
+          "late_p99": 2.0,
+          "late_span": 2,
+          "late_mean_ms": 1.125,
+          "late_p95_ms": 10.0,
+          "late_max_ms": 20.0,
+          "exec_mean": 2.553125,
+          "exec_max": 6,
+          "exec_p95": 4.050000000000011,
+          "utilization": 0.12765625
+        }
+      },
+      "aggregate": {
+        "utilization_sum": 0.7657812500000001,
+        "total_overruns": 0,
+        "worst_p95_late_ticks": 1.0,
+        "worst_max_late_ticks": 2
+      },
+      "calibration": {
+        "ok": true,
+        "utilization_sum": 0.7657812500000001,
+        "issues": []
+      },
+      "cross_check": {
+        "available": true,
+        "ok": true,
+        "mismatches": []
+      }
+    },
+    "rel_light": {
+      "run_id": "rel_light",
+      "mode": "rel",
+      "load": "light",
+      "base_tick": 4,
+      "total_rows": 960,
+      "tasks": {
+        "1": {
+          "task_id": 1,
+          "period_ticks": 5,
+          "period_ms": 50,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 38,
+          "drift_abs_max": 38,
+          "drift_mean": 18.90625,
+          "drift_rate_per_release": 0.11976532973954823,
+          "drift_rate_ms_per_s": 2.3953065947909646,
+          "drift_span_ticks": 1600,
+          "drift_final_ms": 380.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.003125,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 1,
+          "late_mean_ms": 0.03125,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.115625,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.023125
+        },
+        "2": {
+          "task_id": 2,
+          "period_ticks": 10,
+          "period_ms": 100,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 48,
+          "drift_abs_max": 48,
+          "drift_mean": 24.5875,
+          "drift_rate_per_release": 0.15991489174698972,
+          "drift_rate_ms_per_s": 1.5991489174698972,
+          "drift_span_ticks": 3200,
+          "drift_final_ms": 480.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.021875,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 1.0,
+          "late_span": 1,
+          "late_mean_ms": 0.21875,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.128125,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.0128125
+        },
+        "3": {
+          "task_id": 3,
+          "period_ticks": 20,
+          "period_ms": 200,
+          "count": 320,
+          "overruns": 0,
+          "overrun_rate": 0.0,
+          "drift_initial": 0,
+          "drift_final": 47,
+          "drift_abs_max": 47,
+          "drift_mean": 24.265625,
+          "drift_rate_per_release": 0.15833119708200274,
+          "drift_rate_ms_per_s": 0.7916559854100137,
+          "drift_span_ticks": 6400,
+          "drift_final_ms": 470.0,
+          "late_min": 0,
+          "late_max": 1,
+          "late_mean": 0.003125,
+          "late_p50": 0.0,
+          "late_p95": 0.0,
+          "late_p99": 0.0,
+          "late_span": 1,
+          "late_mean_ms": 0.03125,
+          "late_p95_ms": 0.0,
+          "late_max_ms": 10.0,
+          "exec_mean": 0.14375,
+          "exec_max": 1,
+          "exec_p95": 1.0,
+          "utilization": 0.0071874999999999994
+        }
+      },
+      "aggregate": {
+        "utilization_sum": 0.043125,
+        "total_overruns": 0,
+        "worst_p95_late_ticks": 0.0,
+        "worst_max_late_ticks": 1
+      },
+      "calibration": {
+        "ok": true,
+        "utilization_sum": 0.043125,
+        "issues": []
+      },
+      "cross_check": {
+        "available": true,
+        "ok": true,
+        "mismatches": []
+      }
+    }
+  },
+  "cross_check_all_ok": true,
+  "calibration_ok": true,
+  "calibration_issues": [],
+  "stress": {
+    "name": "stress:stress20",
+    "pass": true,
+    "elapsed_s": 8.35,
+    "failures": [],
+    "warnings": [],
+    "rounds": 20,
+    "leaked": 0,
+    "round_failures": [],
+    "leftover_tasks": [],
+    "rounds_observed": [
+      {
+        "round": 1,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 2,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 3,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 4,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 5,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 6,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 7,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 8,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 9,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 10,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 11,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 12,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 13,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 14,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 15,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 16,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 17,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 18,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 19,
+        "status": "PASS",
+        "active_after": 0
+      },
+      {
+        "round": 20,
+        "status": "PASS",
+        "active_after": 0
+      }
+    ]
+  },
+  "figures": {
+    "fig1_drift": [
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig1_drift.png",
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig1_drift.svg"
+    ],
+    "fig2_jitter": [
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig2_jitter.png",
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig2_jitter.svg"
+    ],
+    "fig3_overrun_stress": [
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig3_overrun_stress.png",
+      "F:\\高级操作系统期末大作业\\lab12_deliverables\\figures\\fig3_overrun_stress.svg"
+    ]
+  }
+}

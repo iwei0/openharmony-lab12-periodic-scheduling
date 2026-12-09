@@ -1,0 +1,3 @@
+static_library("course_periodic") {
+  sources = [ "course_periodic.c" ]
+}

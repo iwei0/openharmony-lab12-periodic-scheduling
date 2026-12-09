@@ -1,0 +1,144 @@
+
+ OHOS start 
+entering kernel init...
+
+Fb init begin...
+Fb int end
+
+DeviceManagerStart start ...
+E 02510/HDF_LOG_TAG: DeviceManagerStart in
+I 02510/hcs_blob_if: CheckHcsBlobLength: the blobLength: 1844, byteAlign: 1
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+I 02510/device_node: launch devnode HDF_PLATFORM_CFI_0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_INPUT_MANAGER property empty, match attr: 
+I 02510/device_node: launch devnode hdf_input_host
+I 02510/HDF_LOG_TAG: HdfInputManagerInit: enter
+I 02510/HDF_LOG_TAG: HdfInputManagerInit: exit succ
+I 02510/devsvc_manager: notify service status hdf_input_host, 0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_VIRTIO_MOUSE property empty, match attr: 
+I 02510/device_node: launch devnode hdf_virtio_mouse
+I 02510/HDF_LOG_TAG: HidRegisterHdfInputDev: enter devName=virtinput, devType=35
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+I 02510/HDF_LOG_TAG: LoadCachedHid: exit
+I 02510/HDF_LOG_TAG: RegisterInputDevice: enter
+I 02510/HDF_LOG_TAG: RegisterInputDevice: enter devName=virtinput, devType=35
+I 02510/HDF_LOG_TAG: CreateDeviceNode: prepare to register hdf device
+I 02510/device_node: launch devnode 
+I 02510/HDF_LOG_TAG: HdfHIDDriverInit: Hid adapter init
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+E 02510/HDF_LOG_TAG: LoadCachedHid: no need repeat load cache
+I 02510/devsvc_manager: notify service status hdf_input_event2, 0
+I 02510/HDF_LOG_TAG: HidRegisterHdfDevice: svcName is hdf_input_event2, devName = virtinput
+I 02510/HDF_LOG_TAG: CreateDeviceNode: create node succ, devId is 2 
+E 02510/HDF_LOG_TAG: HotPlugNotify: send event failed
+I 02510/HDF_LOG_TAG: RegisterInputDevice: exit succ, devCount is 1
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_HID property empty, match attr: 
+I 02510/device_node: launch devnode event2
+I 02510/HDF_LOG_TAG: HdfHIDDriverInit: Hid adapter init
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+E 02510/HDF_LOG_TAG: LoadCachedHid: no need repeat load cache
+I 02510/devsvc_manager: notify service status event2, 0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_VIRTIO_GPU property empty, match attr: 
+I 02510/device_node: launch devnode hdf_virtio_gpu
+I 02510/HDF_LOG_TAG: HdfVirtgpuInit begin!......
+I 02510/HDF_LOG_TAG: HdfVirtgpuInit end!......
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+E 02510/HDF_LOG_TAG: HdfDriverManagerGetDriver:driver HDF_DISP not found
+E 02510/devhost_service: failed to add device HDF_DISP, get driver failed
+E 02510/devhost_service_clnt: failed to AddDevice hdf_disp, ret = -207
+I 02510/devmgr_service: start svcmgr result 0. Init DeviceHosts info result: 0
+DeviceManagerStart end ...
+tcpip_init start
+tcpip_init end
+netif init start...
+netif init succeed!
+../../../third_party/littlefs/lfs.c:4554:debug: Found older minor version v2.0 < v2.1
+../../../third_party/littlefs/lfs.c:4629:debug: Found pending gstate 0x000002000000000000000000
+LittleFS mounted on /data
+hilog will init.
+
+hievent will init.
+
+hievent init success.
+Entering scheduler
+OHOS # [BASELINE] application init N=10 command=baseline register=0x0
+01-01 00:00:00.042 0 248 I 1/SAMGR: Init service 0x801b3fc0 <time: 4294967266ms> success!
+hiview init success.
+01-01 00:00:00.043 0 120 I 1/SAMGR: Init service 0x801c64d4 <time: 4294967266ms> success!
+01-01 00:00:00.044 0 120 I 1/SAMGR: Initialized all core system services!
+01-01 00:00:00.044 0 248 I 5/AAFWK: ams starts 
+01-01 00:00:00.044 0 248 I 5/AAFWK: ams feature init 
+01-01 00:00:00.045 0 248 I 1/SAMGR: Bootstrap system and application services(count:1).
+01-01 00:00:00.045 0 248 I 1/SAMGR: Init service:0x801b3ff0
+01-01 00:00:00.046 0 120 I 1/SAMGR: Init service 0x801b3ff0 <time: 0ms> success!
+01-01 00:00:00.046 0 120 I 1/SAMGR: Initialized all system and application services!
+01-01 00:00:00.046 0 248 I 1/SAMGR: Bootstrap dynamic registered services(count:0).
+periodic_stress 20 stress20
+PERIODIC_STRESS_ROUND,1,PASS,0
+PERIODIC_STRESS_ROUND,2,PASS,0
+I 02510/HDF_LOG_TAG: LayerInitialize: success
+D 02510/HDF_LOG_TAG: GetDisplayInfo: width = 800, height = 480, rotAngle = 0
+I 02510/HDF_LOG_TAG: CreateLayer: open layer success
+D 02510/HDF_LOG_TAG: GetLayerBuffer: fenceId = 0, width = 800, height = 480, pixFormat = 12, pitch = 3200
+I 02510/HDF_LOG_TAG: GetInputInterface: exit succ
+I 02510/HDF_LOG_TAG: OpenInputDevice: open dev2 succ, service name = hdf_input_event2
+I 02510/HDF_LOG_TAG: RegisterReportCallback: device2 register callback succ, evtCallbackNum = 1
+01-01 00:00:01.061 0 248 E 14/UIKIT: UIFontVector::SetCurrentLangId start
+01-01 00:00:01.063 0 248 I 4/APP: start ability with input data
+01-01 00:00:01.065 0 120 I 5/AAFWK: StartAbility
+01-01 00:00:01.066 0 120 I 5/AAFWK: JsAbilityThread init done
+01-01 00:00:01.066 0 120 I 5/AAFWK: start ability with data 
+E 03900/ACE: invalid app path
+01-01 00:00:01.067 0 120 I 5/AAFWK: foreground ability with data 
+E 03900/ACE: Must trigger Launch first
+01-01 00:00:01.067 0 120 I 5/AAFWK: OnForegroundDone [
+01-01 00:00:01.067 0 120 I 5/AAFWK: The number of tasks in the stack is 
+PERIODIC_STRESS_ROUND,3,PASS,0
+PERIODIC_STRESS_ROUND,4,PASS,0
+PERIODIC_STRESS_ROUND,5,PASS,0
+PERIODIC_STRESS_ROUND,6,PASS,0
+PERIODIC_STRESS_ROUND,7,PASS,0
+PERIODIC_STRESS_ROUND,8,PASS,0
+PERIODIC_STRESS_ROUND,9,PASS,0
+PERIODIC_STRESS_ROUND,10,PASS,0
+PERIODIC_STRESS_ROUND,11,PASS,0
+PERIODIC_STRESS_ROUND,12,PASS,0
+PERIODIC_STRESS_ROUND,13,PASS,0
+PERIODIC_STRESS_ROUND,14,PASS,0
+PERIODIC_STRESS_ROUND,15,PASS,0
+PERIODIC_STRESS_ROUND,16,PASS,0
+PERIODIC_STRESS_ROUND,17,PASS,0
+PERIODIC_STRESS_ROUND,18,PASS,0
+PERIODIC_STRESS_ROUND,19,PASS,0
+PERIODIC_STRESS_ROUND,20,PASS,0
+PERIODIC_STRESS_END run_id=stress20 rounds=20 leaked=0 status=PASS
+OHOS # task
+
+ TID  Priority   Status StackSize WaterLine StackPoint TopOfStack EventMask  SemID  CPUUSE CPUUSE10s CPUUSE1s   TaskEntry name
+ ---  -------- -------- --------- --------- ---------- ---------- --------- ------ ------- --------- --------  ---------- ----
+   0        0      Pend    0x1000     0x164 0x805ca028 0x805c9188         0 0xffff     0.2       0.1      0.1  0x8002e554 Swt_Task                        
+   1       31     Ready     0x500     0x174 0x805ca558 0x805ca1c8         0 0xffff    99.3      99.3     99.6  0x8002f3ca IdleCore000                     
+   2        3   Running    0x1000     0x9d4 0x805cb568 0x805ca6d8       0x1 0xffff     0.3       0.0      0.0  0x8002a220 ShellTaskEntry                  
+   3       10      Pend    0x1000     0x114 0x805cecb0 0x805cddc0         0      0     0.0       0.0      0.0  0x8003c3d8 InputWorkTask                   
+   4        5  PendTime    0x6000     0x1a4 0x8074d290 0x80747430         0 0xffff     0.0       0.0      0.0  0x80028d80 tcpip_thread                    
+   5       10     Delay    0x8000     0xd00 0x80765210 0x8075d330         0 0xffff     0.0       0.2      0.0  0x800451e2 UiAdapterThread                 
+   6       10      Pend    0x1000     0xa74 0x80759a58 0x80758c18         0 0xffff     0.0       0.0      0.0  0x80154598 abilityms                       
+   7        9      Pend    0x1000     0xa04 0x8075bd20 0x8075aee0         0 0xffff     0.0       0.0      0.0  0x80154598 Bootstrap                       
+   8       10      Pend    0x1000     0x994 0x8075cd30 0x8075bef0         0 0xffff     0.0       0.0      0.0  0x80154598 hiview                          
+  12        6      Pend    0x8000     0xca0 0x80a700c8 0x80a68248         0 0xffff     0.0       0.0      0.0  0x80004d36 AppTask                         
+OHOS # 

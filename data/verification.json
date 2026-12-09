@@ -1,0 +1,297 @@
+{
+  "generated_at": "2026-12-08T16:57:34+00:00",
+  "protocol_version": "1.0",
+  "tag": "phase3",
+  "qemu_argv": [
+    "qemu-system-riscv32",
+    "-M",
+    "virt",
+    "-m",
+    "128M",
+    "-bios",
+    "none",
+    "-kernel",
+    "lab12_dist/OHOS_Image",
+    "-global",
+    "virtio-mmio.force-legacy=false",
+    "-device",
+    "virtio-gpu-device,xres=800,yres=480",
+    "-device",
+    "virtio-tablet-device",
+    "-netdev",
+    "user,id=net0",
+    "-device",
+    "virtio-net-device,netdev=net0,mac=12:22:33:44:55:66",
+    "-drive",
+    "if=pflash,file=lab12_dist/fs-storage.img,format=raw,index=1",
+    "-snapshot",
+    "-display",
+    "none",
+    "-serial",
+    "stdio",
+    "-monitor",
+    "none",
+    "-append",
+    "root=/dev/vda or console=ttyS0"
+  ],
+  "kernel": "lab12_dist/OHOS_Image",
+  "count": 320,
+  "stages": [
+    {
+      "name": "coldboot1",
+      "pass": true,
+      "elapsed_s": 2.451,
+      "failures": [],
+      "warnings": [],
+      "build_id": "12a10004",
+      "baseline_seen": true,
+      "baseline_pass": true
+    },
+    {
+      "name": "coldboot2",
+      "pass": true,
+      "elapsed_s": 2.451,
+      "failures": [],
+      "warnings": [],
+      "build_id": "12a10004",
+      "baseline_seen": true,
+      "baseline_pass": true
+    },
+    {
+      "name": "coldboot3",
+      "pass": true,
+      "elapsed_s": 2.452,
+      "failures": [],
+      "warnings": [],
+      "build_id": "12a10004",
+      "baseline_seen": true,
+      "baseline_pass": true
+    },
+    {
+      "name": "run:rel_light",
+      "pass": true,
+      "elapsed_s": 64.666,
+      "failures": [],
+      "warnings": [],
+      "run_id": "rel_light",
+      "mode": "rel",
+      "load": "light",
+      "count": 320,
+      "rows": 960,
+      "base_tick": 4,
+      "csv": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/csv/rel_light.csv",
+      "log": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/raw/phase3/rel_light.log"
+    },
+    {
+      "name": "run:rel_heavy",
+      "pass": true,
+      "elapsed_s": 72.714,
+      "failures": [],
+      "warnings": [],
+      "run_id": "rel_heavy",
+      "mode": "rel",
+      "load": "heavy",
+      "count": 320,
+      "rows": 960,
+      "base_tick": 3,
+      "csv": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/csv/rel_heavy.csv",
+      "log": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/raw/phase3/rel_heavy.log"
+    },
+    {
+      "name": "run:abs_light",
+      "pass": true,
+      "elapsed_s": 64.185,
+      "failures": [],
+      "warnings": [],
+      "run_id": "abs_light",
+      "mode": "abs",
+      "load": "light",
+      "count": 320,
+      "rows": 960,
+      "base_tick": 4,
+      "csv": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/csv/abs_light.csv",
+      "log": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/raw/phase3/abs_light.log"
+    },
+    {
+      "name": "run:abs_heavy",
+      "pass": true,
+      "elapsed_s": 64.226,
+      "failures": [],
+      "warnings": [],
+      "run_id": "abs_heavy",
+      "mode": "abs",
+      "load": "heavy",
+      "count": 320,
+      "rows": 960,
+      "base_tick": 3,
+      "csv": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/csv/abs_heavy.csv",
+      "log": "/opt/kernelbuild_riscv64_device_qemu/lab12_out/raw/phase3/abs_heavy.log"
+    },
+    {
+      "name": "negative",
+      "pass": true,
+      "elapsed_s": 1.268,
+      "failures": [],
+      "warnings": [],
+      "probes": [
+        {
+          "command": "periodic_run badmode light 10 neg1",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_run rel badload 10 neg2",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_run rel light 0 neg3",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_run rel light 999 neg4",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_run rel light 10 bad-id!",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_stress 0 neg5",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        },
+        {
+          "command": "periodic_run rel",
+          "rejected": true,
+          "started_run": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "stress:stress20",
+      "pass": true,
+      "elapsed_s": 8.35,
+      "failures": [],
+      "warnings": [],
+      "rounds": 20,
+      "leaked": 0,
+      "round_failures": [],
+      "leftover_tasks": [],
+      "rounds_observed": [
+        {
+          "round": 1,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 2,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 3,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 4,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 5,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 6,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 7,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 8,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 9,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 10,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 11,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 12,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 13,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 14,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 15,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 16,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 17,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 18,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 19,
+          "status": "PASS",
+          "active_after": 0
+        },
+        {
+          "round": 20,
+          "status": "PASS",
+          "active_after": 0
+        }
+      ]
+    }
+  ],
+  "overall_pass": true,
+  "wall_clock_s": 282.76
+}

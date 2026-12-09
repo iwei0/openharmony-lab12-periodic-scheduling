@@ -1,0 +1,80 @@
+OHOS_Image.map
+35:./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+1288:                              ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o) (__errno)
+1920: .text          0x0000000000000000        0x0 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+1921: .data          0x0000000000000000        0x0 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+1922: .bss           0x0000000000000000        0x0 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21519:                0x0000000080006402       0x18 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21521:                0x000000008000641a       0x38 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21523:                0x0000000080006452       0x26 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21524: .text.PeriodicDump
+21525:                0x0000000080006478      0x1ee ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21527:                0x0000000080006666       0x24 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21528: .text.CoursePeriodicInit
+21529:                0x000000008000668a       0x6e ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21530:                0x000000008000668a                CoursePeriodicInit
+21531: .text.PeriodicRegister
+21532:                0x00000000800066f8       0x7e ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21533: .text.PeriodicInfo
+21534:                0x0000000080006776       0x9c ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21536:                0x0000000080006812       0x46 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21538:                0x0000000080006858       0x72 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21540:                0x00000000800068ca       0x76 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21542:                0x0000000080006940       0xd2 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21544:                0x0000000080006a12       0x14 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21545: .text.PeriodicWorkerMain
+21546:                0x0000000080006a26      0x13a ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21548:                0x0000000080006b60       0x78 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21550:                0x0000000080006bd8       0x78 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21552:                0x0000000080006c50       0xc0 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21554:                0x0000000080006d10      0x13a ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21555: .text.PeriodicStress
+21556:                0x0000000080006e4a      0x13c ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+21557: .text.PeriodicRunCommand
+21558:                0x0000000080006f86      0x19a ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50859: .rodata.CoursePeriodicInit.str1.4
+50860:                0x00000000801b5778       0x23 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50862: .rodata.PeriodicDump.str1.4
+50863:                0x00000000801b579c       0xcf ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50866:                0x00000000801b586c       0x28 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50868:                0x00000000801b5894       0x4e ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50870: .rodata.PeriodicInfo.str1.4
+50871:                0x00000000801b58e4       0xd3 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50873: .rodata.PeriodicRegister.str1.4
+50874:                0x00000000801b59b8       0x43 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50876: .rodata.PeriodicRunCommand.str1.4
+50877:                0x00000000801b59fc       0x16 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50880: .rodata.PeriodicStress.str1.4
+50881:                0x00000000801b5a14       0x7d ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50884:                0x00000000801b5a94        0x8 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50886:                0x00000000801b5a9c        0x8 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50888:                0x00000000801b5aa4       0x24 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+50890:                0x00000000801b5ac8       0x10 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+66140:                0x000000008021321c        0x4 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+70541: .bss.g_rows    0x0000000080213364     0x5dc0 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+70542: .bss.g_run     0x0000000080219124       0x50 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+72033:LOAD ./libs/libcourse_periodic.a
+72415: .comment       0x0000000000000011       0x12 ./libs/libcourse_periodic.a(libcourse_periodic.course_periodic.o)
+
+OHOS_Image.sym.sorted
+1253:80006402 l     F .text	00000018 PeriodicAsciiDigit
+1254:8000641a l     F .text	00000038 PeriodicWork
+1255:80006452 l     F .text	00000026 PeriodicActive
+1256:80006478 l     F .text	000001ee PeriodicDump
+1257:80006666 l     F .text	00000024 PeriodicError
+1258:8000668a g     F .text	0000006e CoursePeriodicInit
+1259:800066f8 l     F .text	0000007e PeriodicRegister
+1260:80006776 l     F .text	0000009c PeriodicInfo
+1261:80006812 l     F .text	00000046 PeriodicWithinCommandLimit
+1262:80006858 l     F .text	00000072 PeriodicValidId
+1263:800068ca l     F .text	00000076 PeriodicParseNumber
+1264:80006940 l     F .text	000000d2 PeriodicCreate
+1265:80006a12 l     F .text	00000014 PeriodicTick
+1266:80006a26 l     F .text	0000013a PeriodicWorkerMain
+1267:80006b60 l     F .text	00000078 PeriodicAwaitStart
+1268:80006bd8 l     F .text	00000078 PeriodicMeasure
+1269:80006c50 l     F .text	000000c0 PeriodicCleanup
+1270:80006d10 l     F .text	0000013a PeriodicExecute
+1271:80006e4a l     F .text	0000013c PeriodicStress
+1272:80006f86 l     F .text	0000019a PeriodicRunCommand
+15852:8021321c l     O .zInit	00000004 __zinitcall_run_CoursePeriodicInit

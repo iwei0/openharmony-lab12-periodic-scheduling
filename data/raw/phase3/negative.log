@@ -1,0 +1,149 @@
+
+ OHOS start 
+entering kernel init...
+
+Fb init begin...
+Fb int end
+
+DeviceManagerStart start ...
+E 02510/HDF_LOG_TAG: DeviceManagerStart in
+I 02510/hcs_blob_if: CheckHcsBlobLength: the blobLength: 1844, byteAlign: 1
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+I 02510/device_node: launch devnode HDF_PLATFORM_CFI_0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_INPUT_MANAGER property empty, match attr: 
+I 02510/device_node: launch devnode hdf_input_host
+I 02510/HDF_LOG_TAG: HdfInputManagerInit: enter
+I 02510/HDF_LOG_TAG: HdfInputManagerInit: exit succ
+I 02510/devsvc_manager: notify service status hdf_input_host, 0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_VIRTIO_MOUSE property empty, match attr: 
+I 02510/device_node: launch devnode hdf_virtio_mouse
+I 02510/HDF_LOG_TAG: HidRegisterHdfInputDev: enter devName=virtinput, devType=35
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+I 02510/HDF_LOG_TAG: LoadCachedHid: exit
+I 02510/HDF_LOG_TAG: RegisterInputDevice: enter
+I 02510/HDF_LOG_TAG: RegisterInputDevice: enter devName=virtinput, devType=35
+I 02510/HDF_LOG_TAG: CreateDeviceNode: prepare to register hdf device
+I 02510/device_node: launch devnode 
+I 02510/HDF_LOG_TAG: HdfHIDDriverInit: Hid adapter init
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+E 02510/HDF_LOG_TAG: LoadCachedHid: no need repeat load cache
+I 02510/devsvc_manager: notify service status hdf_input_event2, 0
+I 02510/HDF_LOG_TAG: HidRegisterHdfDevice: svcName is hdf_input_event2, devName = virtinput
+I 02510/HDF_LOG_TAG: CreateDeviceNode: create node succ, devId is 2 
+E 02510/HDF_LOG_TAG: HotPlugNotify: send event failed
+I 02510/HDF_LOG_TAG: RegisterInputDevice: exit succ, devCount is 1
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_HID property empty, match attr: 
+I 02510/device_node: launch devnode event2
+I 02510/HDF_LOG_TAG: HdfHIDDriverInit: Hid adapter init
+I 02510/HDF_LOG_TAG: LoadCachedHid: start
+E 02510/HDF_LOG_TAG: LoadCachedHid: no need repeat load cache
+I 02510/devsvc_manager: notify service status event2, 0
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+D 02510/device_node: node HDF_VIRTIO_GPU property empty, match attr: 
+I 02510/device_node: launch devnode hdf_virtio_gpu
+I 02510/HDF_LOG_TAG: HdfVirtgpuInit begin!......
+I 02510/HDF_LOG_TAG: HdfVirtgpuInit end!......
+D 02510/devhost_service: DevHostServiceAddDevice add device success
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice can't find device, try to create
+D 02510/devhost_service: DevHostServiceQueryOrAddDevice add device complete
+E 02510/HDF_LOG_TAG: HdfDriverManagerGetDriver:driver HDF_DISP not found
+E 02510/devhost_service: failed to add device HDF_DISP, get driver failed
+E 02510/devhost_service_clnt: failed to AddDevice hdf_disp, ret = -207
+I 02510/devmgr_service: start svcmgr result 0. Init DeviceHosts info result: 0
+DeviceManagerStart end ...
+tcpip_init start
+tcpip_init end
+netif init start...
+netif init succeed!
+../../../third_party/littlefs/lfs.c:4554:debug: Found older minor version v2.0 < v2.1
+../../../third_party/littlefs/lfs.c:4629:debug: Found pending gstate 0x000002000000000000000000
+LittleFS mounted on /data
+hilog will init.
+
+hievent will init.
+
+hievent init success.
+Entering scheduler
+OHOS # [BASELINE] application init N=10 command=baseline register=0x0
+01-01 00:00:00.042 0 248 I 1/SAMGR: Init service 0x801b3fc0 <time: 4294967266ms> success!
+hiview init success.
+01-01 00:00:00.044 0 120 I 1/SAMGR: Init service 0x801c64d4 <time: 4294967266ms> success!
+01-01 00:00:00.044 0 120 I 1/SAMGR: Initialized all core system services!
+01-01 00:00:00.044 0 248 I 5/AAFWK: ams starts 
+01-01 00:00:00.045 0 248 I 5/AAFWK: ams feature init 
+01-01 00:00:00.045 0 248 I 1/SAMGR: Bootstrap system and application services(count:1).
+01-01 00:00:00.045 0 248 I 1/SAMGR: Init service:0x801b3ff0
+01-01 00:00:00.046 0 120 I 1/SAMGR: Init service 0x801b3ff0 <time: 0ms> success!
+01-01 00:00:00.046 0 120 I 1/SAMGR: Initialized all system and application services!
+01-01 00:00:00.046 0 248 I 1/SAMGR: Bootstrap dynamic registered services(count:0).
+periodic_run badmode light 10 neg1
+PERIODIC_ERROR stage=parse code=2 msg=mode
+OHOS # periodic_run rel badload 10 neg2
+PERIODIC_ERROR stage=parse code=3 msg=load
+OHOS # periodic_run rel light 0 neg3
+PERIODIC_ERROR stage=parse code=4 msg=count
+OHOS # periodic_run rel light 999 neg4
+PERIODIC_ERROR stage=parse code=4 msg=count
+OHOS # periodic_run rel light 10 bad-id!
+PERIODIC_ERROR stage=parse code=5 msg=run_id
+OHOS # periodic_stress 0 neg5
+PERIODIC_ERROR stage=parse code=4 msg=rounds
+OHOS # periodic_run rel
+PERIODIC_ERROR stage=parse code=1 msg=arguments
+OHOS # periodic_info
+PERIODIC_INFO build_id=12a10004 tick_hz=100 tick_ms=10 prio_dir=lower_is_higher
+PERIODIC_TASK task_id=1 period_ms=50 period_ticks=5 prio=4 name=Peri50
+PERIODIC_TASK task_id=2 period_ms=100 period_ticks=10 prio=5 name=Peri100
+PERIODIC_TASK task_id=3 period_ms=200 period_ticks=20 prio=6 name=Peri200
+PERIODIC_INFO_END status=PASS
+OHOS # periodic_run abs light 5 negok
+I 02510/HDF_LOG_TAG: LayerInitialize: success
+D 02510/HDF_LOG_TAG: GetDisplayInfo: width = 800, height = 480, rotAngle = 0
+I 02510/HDF_LOG_TAG: CreateLayer: open layer success
+D 02510/HDF_LOG_TAG: GetLayerBuffer: fenceId = 0, width = 800, height = 480, pixFormat = 12, pitch = 3200
+I 02510/HDF_LOG_TAG: GetInputInterface: exit succ
+I 02510/HDF_LOG_TAG: OpenInputDevice: open dev2 succ, service name = hdf_input_event2
+I 02510/HDF_LOG_TAG: RegisterReportCallback: device2 register callback succ, evtCallbackNum = 1
+01-01 00:00:01.062 0 248 E 14/UIKIT: UIFontVector::SetCurrentLangId start
+01-01 00:00:01.063 0 248 I 4/APP: start ability with input data
+01-01 00:00:01.065 0 120 I 5/AAFWK: StartAbility
+01-01 00:00:01.066 0 120 I 5/AAFWK: JsAbilityThread init done
+01-01 00:00:01.066 0 120 I 5/AAFWK: start ability with data 
+E 03900/ACE: invalid app path
+01-01 00:00:01.067 0 120 I 5/AAFWK: foreground ability with data 
+E 03900/ACE: Must trigger Launch first
+01-01 00:00:01.067 0 120 I 5/AAFWK: OnForegroundDone [
+01-01 00:00:01.067 0 120 I 5/AAFWK: The number of tasks in the stack is 
+PERIODIC_BEGIN run_id=negok mode=abs load=light count=5 tick_hz=100 base_tick=18
+PERIODIC_ROW,1,5,1,23,23,0,0,0,0
+PERIODIC_ROW,1,5,2,28,28,0,0,0,0
+PERIODIC_ROW,1,5,3,33,33,0,0,0,0
+PERIODIC_ROW,1,5,4,38,38,0,0,0,0
+PERIODIC_ROW,1,5,5,43,43,0,0,0,0
+PERIODIC_ROW,2,10,1,28,28,0,0,0,0
+PERIODIC_ROW,2,10,2,38,38,0,0,0,0
+PERIODIC_ROW,2,10,3,48,48,0,0,0,0
+PERIODIC_ROW,2,10,4,58,58,0,0,0,0
+PERIODIC_ROW,2,10,5,68,68,0,0,0,0
+PERIODIC_ROW,3,20,1,38,38,0,0,0,0
+PERIODIC_ROW,3,20,2,58,58,0,0,0,0
+PERIODIC_ROW,3,20,3,78,78,0,0,0,0
+PERIODIC_ROW,3,20,4,98,98,0,0,0,0
+PERIODIC_ROW,3,20,5,118,118,0,0,0,0
+PERIODIC_SUMMARY,1,5,0,0,0,0
+PERIODIC_SUMMARY,2,5,0,0,0,0
+PERIODIC_SUMMARY,3,5,0,0,0,0
+PERIODIC_END run_id=negok tasks_active=0 status=PASS
+OHOS # 

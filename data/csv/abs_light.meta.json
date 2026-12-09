@@ -1,0 +1,42 @@
+{
+  "run_id": "abs_light",
+  "mode": "abs",
+  "load": "light",
+  "count": 320,
+  "tick_hz": 100,
+  "base_tick": 4,
+  "rows": 960,
+  "source_log": "abs_light.log",
+  "csv": "abs_light.csv",
+  "guest_summary": [
+    {
+      "task_id": 1,
+      "count": 320,
+      "overruns": 0,
+      "min_late": 0,
+      "max_late": 1,
+      "final_drift": 0
+    },
+    {
+      "task_id": 2,
+      "count": 320,
+      "overruns": 0,
+      "min_late": 0,
+      "max_late": 1,
+      "final_drift": 0
+    },
+    {
+      "task_id": 3,
+      "count": 320,
+      "overruns": 0,
+      "min_late": 0,
+      "max_late": 1,
+      "final_drift": 0
+    }
+  ],
+  "guest_end": {
+    "run_id": "abs_light",
+    "tasks_active": 0,
+    "status": "PASS"
+  }
+}
