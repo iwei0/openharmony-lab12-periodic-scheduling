@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验 12 · OpenHarmony 周期任务调度与抖动分析 — 交互式实测数据仪表板</title>
+<meta name="description" content="基于真实 RISC-V32 QEMU LiteOS-M Guest 实测数据（3,840 条释放记录）的离线交互可视化仪表板：相对/绝对周期释放的相位漂移、抢占迟到、斜率折点与 20 轮启停压测。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">OPENHARMONY LITEOS-M · RISC-V32 QEMU VIRT · 100 Hz 系统节拍（1 tick = 10 ms）</p>
+    <h1>实验 12：OpenHarmony 周期任务调度与抖动分析</h1>
+    <p class="subtitle">
+      本页是真实 Guest 实测数据的<strong>交互式可视化</strong>（全部数值由
+      <code>scripts/build_web_data.py</code> 从 <code>data/</code> 的 3,840 条 QEMU 释放记录直接生成），
+      仅用于离线复盘与对比，<strong>不替代 Guest 执行</strong>。100% 离线：双击本文件或经 GitHub Pages 访问均可，无任何外链依赖。
+    </p>
+    <div class="badge-row" id="kpiBadges" aria-label="关键指标">
+      <span class="badge badge-pass" id="badgeStages">9/9 阶段 PASS</span>
+      <span class="badge badge-pass" id="badgeCross">cross_check_all_ok = TRUE</span>
+      <span class="badge" id="badgeRows">3,840 条实测释放</span>
+      <span class="badge badge-pass" id="badgeStress">20/20 启停 · leaked = 0</span>
+      <span class="badge mono" id="badgeBuild">build_id = 12a10004</span>
+      <button class="badge mono badge-button" id="badgeSha" type="button" title="点击复制完整 SHA-256">OHOS_Image SHA-256：<span id="shaShort">…</span></button>
+      <span class="unit-toggle" role="group" aria-label="数值单位（全局）">
+        <button type="button" id="unitTicksBtn" class="seg seg-active" aria-pressed="true">ticks</button>
+        <button type="button" id="unitMsBtn" class="seg" aria-pressed="false">ms（×10）</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======================= 1. Drift & Preemption Explorer ======================= -->
+  <section class="card" id="explorer" aria-labelledby="explorerTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="explorerTitle">1 · 漂移与抢占探索器</h2>
+        <p class="card-sub">横轴＝各任务自身第 #seq 次释放（1..320）。切换策略 × 负载、任务与量程；鼠标悬停任意点查看该次释放的精确记录。</p>
+      </div>
+      <div class="seg-group" role="group" aria-label="视图模式">
+        <button type="button" class="seg seg-active" id="viewSingleBtn" aria-pressed="true">单组合</button>
+        <button type="button" class="seg" id="viewCompareBtn" aria-pressed="false">Rel ↔ Abs 对照</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group" id="comboGroup">
+        <span class="control-label">组合</span>
+        <div class="pill-row" id="comboPills">
+          <button type="button" class="pill" data-combo="rel_light">Relative / Light</button>
+          <button type="button" class="pill pill-active" data-combo="rel_heavy">Relative / Heavy</button>
+          <button type="button" class="pill" data-combo="abs_light">Absolute / Light</button>
+          <button type="button" class="pill" data-combo="abs_heavy">Absolute / Heavy</button>
+        </div>
+      </div>
+      <div class="control-group" id="loadGroup" hidden>
+        <span class="control-label">负载</span>
+        <div class="pill-row" id="loadPills">
+          <button type="button" class="pill" data-load="light">Light（U≈4.2%）</button>
+          <button type="button" class="pill pill-active" data-load="heavy">Heavy（U≈77–79%）</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">指标</span>
+        <div class="pill-row" id="metricPills">
+          <button type="button" class="pill pill-active" data-metric="drift">相位漂移 drift</button>
+          <button type="button" class="pill" data-metric="late">迟到 lateness</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">任务</span>
+        <div class="task-toggles" id="taskToggles">
+          <label class="task-chip chip-1"><input type="checkbox" data-task="1" checked><span class="dot"></span>T50 · 50 ms</label>
+          <label class="task-chip chip-2"><input type="checkbox" data-task="2" checked><span class="dot"></span>T100 · 100 ms</label>
+          <label class="task-chip chip-3"><input type="checkbox" data-task="3" checked><span class="dot"></span>T200 · 200 ms</label>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">量程预设</span>
+        <div class="pill-row" id="zoomPills">
+          <button type="button" class="pill pill-active" data-zoom="full">全程 #1–320</button>
+          <button type="button" class="pill" data-zoom="window">RMS 抢占窗口 #1–80</button>
+          <button type="button" class="pill" data-zoom="kink">斜率折点 #1–200</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="combo-stats mono" id="comboStats" aria-live="polite"></p>
+
+    <div class="chart-wrap">
+      <canvas id="driftCanvas" height="380" role="img" aria-label="漂移或迟到随释放序号变化的折线图"></canvas>
+      <div class="chart-tooltip" id="chartTooltip" hidden></div>
+    </div>
+    <div class="chart-wrap" id="compareWrap" hidden>
+      <p class="compare-caption mono" id="compareCaptionAbs"></p>
+      <canvas id="driftCanvas2" height="300" role="img" aria-label="对照视图第二张折线图"></canvas>
+      <div class="chart-tooltip" id="chartTooltip2" hidden></div>
+    </div>
+    <p class="chart-caption" id="chartCaption"></p>
+    <div class="note-box" id="explorerNote" aria-live="polite"></div>
+  </section>
+
+  <!-- ======================= 2. Lateness / Jitter Comparison ======================= -->
+  <section class="card" aria-labelledby="compareTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="compareTitle">2 · 迟到 / 抖动对比</h2>
+        <p class="card-sub">柱图按任务汇总四种策略 × 负载组合的迟到分布（Mean / P50 / P95 / P99 / Max）；下方表格为全部 12 组指标，可排序、筛选并随全局单位切换。</p>
+      </div>
+      <div class="pill-row" id="barTaskPills" role="group" aria-label="柱图任务">
+        <button type="button" class="pill" data-bartask="1">T50</button>
+        <button type="button" class="pill" data-bartask="2">T100</button>
+        <button type="button" class="pill pill-active" data-bartask="3">T200</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="barCanvas" height="320" role="img" aria-label="迟到分布分组柱状图"></canvas>
+    </div>
+    <p class="chart-caption" id="barNote"></p>
+
+    <div class="table-tools">
+      <label>组合筛选
+        <select id="filterCombo">
+          <option value="">全部组合</option>
+          <option value="rel_light">rel_light</option>
+          <option value="rel_heavy">rel_heavy</option>
+          <option value="abs_light">abs_light</option>
+          <option value="abs_heavy">abs_heavy</option>
+        </select>
+      </label>
+      <label>任务筛选
+        <select id="filterTask">
+          <option value="">全部任务</option>
+          <option value="1">T50（50 ms）</option>
+          <option value="2">T100（100 ms）</option>
+          <option value="3">T200（200 ms）</option>
+        </select>
+      </label>
+      <span class="mono table-unit-note" id="tableUnitNote"></span>
+    </div>
+    <div class="table-scroll">
+      <table id="metricsTable">
+        <thead>
+          <tr>
+            <th data-sort="combo">组合</th>
+            <th data-sort="label">任务</th>
+            <th data-sort="period_ms">周期</th>
+            <th data-sort="count">释放</th>
+            <th data-sort="overruns">overrun</th>
+            <th data-sort="drift_final" id="thDriftFinal">漂移终</th>
+            <th data-sort="drift_rate_per_release" id="thDriftRate">漂移速率</th>
+            <th data-sort="late_mean" id="thLateMean">迟到均值</th>
+            <th data-sort="late_p50" id="thLateP50">P50</th>
+            <th data-sort="late_p95" id="thLateP95">P95</th>
+            <th data-sort="late_p99" id="thLateP99">P99</th>
+            <th data-sort="late_max" id="thLateMax">Max</th>
+            <th data-sort="exec_mean" id="thExec">执行均值</th>
+            <th data-sort="utilization">U</th>
+          </tr>
+        </thead>
+        <tbody id="metricsBody"></tbody>
+      </table>
+    </div>
+    <p class="chart-caption">点击表头排序（升序 / 降序切换）。P50/P95/P99 采用线性插值 pos = 1 + (n−1)·p，由 <code>analyze_lab12.py</code> 从原始 CSV 主列独立重算。</p>
+  </section>
+
+  <!-- ======================= 3. Stress & Verification ======================= -->
+  <section class="card" aria-labelledby="stressTitle">
+    <h2 id="stressTitle">3 · 20 轮生命周期压测与负向验证</h2>
+    <p class="card-sub">每轮创建三个周期任务后统一销毁并检查内核任务表：20/20 通过、<code>active_after = 0</code>、累计泄漏 <code>leaked = 0</code>、结束残留 <code>[]</code>。</p>
+    <div class="stress-grid" id="stressGrid" aria-label="20 轮启停压测时间线"></div>
+    <p class="mono combo-stats" id="stressStats"></p>
+
+    <div class="two-col">
+      <div>
+        <h3>3 次冷启动（QEMU virt / RV32）</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>阶段</th><th>基线 banner</th><th>基线 PASS</th><th>build_id</th><th>耗时 (s)</th></tr></thead>
+            <tbody id="coldbootBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>9 阶段验证总览</h3>
+        <ul class="stage-list mono" id="stageList"></ul>
+        <p class="chart-caption" id="verifyStats"></p>
+      </div>
+    </div>
+
+    <h3>7 项非法参数负向用例（全部被拒绝且未启动运行）</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>命令（Guest Shell 输入）</th><th>被拒绝</th><th>启动运行</th><th>判定</th></tr></thead>
+        <tbody id="probeBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= 4. Architecture & Division ======================= -->
+  <section class="card" aria-labelledby="archTitle">
+    <h2 id="archTitle">4 · 架构边界与等权分工</h2>
+    <div class="two-col">
+      <div>
+        <h3>策略机理（为何 abs 末漂移恒为 0）</h3>
+        <ul class="mech-list">
+          <li><strong>相对释放（rel）</strong>：下次计划时刻 = 上次实际唤醒 + 周期。执行耗时与高优先级抢占被永久累积为相位漂移，呈线性爬升；高优先级任务退出时斜率折减。</li>
+          <li><strong>绝对释放（abs）</strong>：计划时刻始终锁定在 <code>base + k·period</code> 网格上。单次抢占只产生瞬时迟到，下一周期即回归网格，末漂移严格为 0。</li>
+          <li><strong>迟到 ≠ 漂移</strong>：abs 下的迟到是单次响应延迟（本实验最大 4 ticks = 40 ms），不累积；rel 下迟到很小但漂移持续累积（重载末漂移达 584–873 ticks）。</li>
+        </ul>
+        <h3>OS 边界与仿真局限（结论适用范围）</h3>
+        <ul class="mech-list">
+          <li><strong>10 ms 节拍量化</strong>：系统节拍 100 Hz，执行 / 迟到 / 漂移均以整 tick 计；小于 1 tick 的真实耗时差不可分辨，轻载 exec_mean ≈ 0.11–0.14 ticks 属量化下限。</li>
+          <li><strong>QEMU 单核仿真</strong>：virt 机器单核 vCPU、virtio 串口输出；中断延迟与抢占路径为仿真模型，不等同真机 RISC-V32 板卡的电气时序与中断嵌套开销。</li>
+          <li><strong>固定优先级抢占</strong>：T50/T100/T200 以 prio 4/5/6 固定优先级运行，无优先级翻转与多核迁移因素；结论应理解为「同核固定优先级双策略」对比。</li>
+          <li><strong>样本范围</strong>：每组合每任务 320 次释放；P99 在 n=320 下仅由尾部约 3 个样本决定，解读时应结合 Max 与均值。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>小组成员与等权分工（33.3% × 3）</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>姓名</th><th>学号</th><th>占比</th><th>核心分工</th></tr></thead>
+            <tbody id="memberBody"></tbody>
+          </table>
+        </div>
+        <h3>数据来源与复现</h3>
+        <p class="chart-caption">
+          本页全部数值由 <code>scripts/build_web_data.py</code> 从
+          <code>data/summary.json</code>、<code>data/verification.json</code>、<code>data/stress20.json</code>
+          与四组 CSV（各 960 行）生成至 <code>web/data.js</code>；页面只读取该文件，不发任何网络请求。
+          重新生成：<code>python scripts/build_web_data.py</code>（在交付包根目录执行）。
+        </p>
+        <details class="provenance">
+          <summary>源文件 SHA-256（点击展开核验）</summary>
+          <ul class="mono" id="sourceList"></ul>
+        </details>
+        <p class="chart-caption">
+          仓库：<code>iwei0/openharmony-lab12-periodic-scheduling</code> ·
+          完整报告见 <code>report/</code>（Markdown / Word / PPT），静态原图见 <code>figures/</code>，
+          内核模块源码见 <code>src/course_periodic/</code>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>实验 12 · OpenHarmony LiteOS-M 周期任务调度与抖动分析 — 交互仪表板（离线静态页）</p>
+    <p class="mono" id="footerMeta">build_id = 12a10004 · 数据：3,840 条 Guest 实测释放记录</p>
+  </div>
+</footer>
+
+<noscript><p style="padding:1rem;text-align:center">本仪表板需要启用 JavaScript 才能渲染图表；全部数据仍保存在同目录 <code>data.js</code> 中。</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

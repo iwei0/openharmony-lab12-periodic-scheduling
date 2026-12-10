@@ -38,6 +38,7 @@ lab12_deliverables/
 │   ├── run-qemu.sh                                                  独立 RISC-V32 QEMU virt 启动脚本（128 MiB、-snapshot、支持 --stdio）
 │   ├── run_lab12_tests.py                                           QEMU 自动化测试驱动（隔离实例 + 协议校验 + CSV 导出）
 │   ├── analyze_lab12.py                                             宿主机零信任独立统计重算、交叉校验与制图脚本
+│   ├── build_web_data.py                                            交互仪表板数据生成器（summary/verification/stress20 + 4 组 CSV → web/data.js）
 │   └── tests/
 │       ├── run_all_checks.py                                        6 项离线自检统一入口（无需 QEMU）
 │       ├── check_protocol_conformance.py                            C 源码 printf 格式串 ⇄ Host 解析器静态一致性校验
@@ -49,10 +50,15 @@ lab12_deliverables/
 │   ├── csv/{rel,abs}_{light,heavy}.csv & *.meta.json                4 组 × 960 行清洗数据及元数据
 │   ├── raw/phase3/                                                  全部 9 阶段原始串口字节流与 stress20 内核 task 表
 │   └── tables/                                                      报告用汇总 CSV 与 Markdown 对比表（tables.md）
-└── figures/
-    ├── fig1_drift.{png,svg}                                         图 1：轻/重负载累计相位漂移对比
-    ├── fig2_jitter.{png,svg}                                        图 2：迟到均值、P95 与最大值抖动对比
-    └── fig3_overrun_stress.{png,svg}                                图 3：Overrun、执行时间剖面与 20 轮启停验证
+├── figures/
+│   ├── fig1_drift.{png,svg}                                         图 1：轻/重负载累计相位漂移对比
+│   ├── fig2_jitter.{png,svg}                                        图 2：迟到均值、P95 与最大值抖动对比
+│   └── fig3_overrun_stress.{png,svg}                                图 3：Overrun、执行时间剖面与 20 轮启停验证
+└── web/
+    ├── index.html                                                   离线交互仪表板入口（纯 HTML/CSS/JS，零外链依赖）
+    ├── styles.css                                                   仪表板样式（响应式、打印友好）
+    ├── app.js                                                       Canvas 折线/柱状交互、悬停 tooltip、排序筛选与单位切换
+    └── data.js                                                    生成数据（window.LAB12_DATA，由 build_web_data.py 生成，勿手改）
 ```
 
 ---
@@ -107,7 +113,18 @@ python3 scripts/run_lab12_tests.py --stage all
 
 # 4) 从 data/csv/*.csv 独立重算统计（线性插值 pos = 1 + (n-1)p）、交叉校验并重绘全部三组图表
 python3 scripts/analyze_lab12.py
+
+# 5) 生成交互仪表板数据（summary.json + verification.json + stress20.json + 4 组 CSV → web/data.js）
+python3 scripts/build_web_data.py
 ```
+
+### 3.3 交互式仪表板（`web/`，100% 离线）
+
+`web/index.html` 是基于上述真实实测数据的离线交互可视化页（漂移/迟到探索器、Rel↔Abs 对照、迟到分布柱图、可排序指标表、20 轮压测与负向验证面板等）。它仅渲染已有实测记录，**不替代 Guest 执行**。
+
+- **本地打开**：直接双击 `lab12_deliverables/web/index.html`（`file://`）即可使用，无需任何服务器、网络或第三方库（纯原生 HTML5 + CSS3 + JavaScript + Canvas，零 CDN 依赖）。
+- **GitHub Pages**：将仓库部署到 GitHub Pages 后同理可在线访问 `web/index.html`，页面不发出任何网络请求。
+- **数据更新**：`web/data.js` 由 `scripts/build_web_data.py` 从 `data/summary.json`、`data/verification.json`、`data/stress20.json` 与 `data/csv/{rel,abs}_{light,heavy}.csv`（共 3,840 行）生成；仪表板无合成数据，修改数据后运行上一步骤 5 重新生成并刷新页面即可。生成器会校验行数与交叉一致性，并拒绝写入任何 IP、私钥或绝对构建路径。
 
 ---
 
